@@ -58,6 +58,10 @@ input,select,textarea{width:100%;font:300 1rem Montserrat,Arial,sans-serif;backg
 .appt{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 .tag{font-size:.65rem;border:1px solid var(--line);padding:2px 8px;margin-left:8px}
 .tag.pending{border-color:var(--accent);color:var(--accent)}
+.check{display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:12px;text-transform:none;letter-spacing:.04em;font-size:.9rem}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+input:disabled{opacity:.4}
+#slots:not(:has(button)){display:block}
 .trap{position:absolute;left:-9999px}
 footer{padding:40px 0;color:var(--mute);font-size:.8rem}
 #demo{background:var(--bone);color:var(--ink);text-align:center;padding:6px 16px;font-size:.8rem}
@@ -92,7 +96,9 @@ footer{padding:40px 0;color:var(--mute);font-size:.8rem}
   <label data-t="time"></label><div class="slots" id="slots"></div>
   <label for="name" data-t="name"></label><input id="name" name="name" required maxlength="60" autocomplete="name">
   <label for="phone" data-t="phone"></label><input id="phone" name="phone" type="tel" required maxlength="20" autocomplete="tel">
-  <label for="email" data-t="email"></label><input id="email" name="email" type="email" maxlength="80" autocomplete="email">
+  <label for="email" data-t="email"></label><input id="email" name="email" type="email" required maxlength="80" autocomplete="email">
+  <label class="check"><input type="checkbox" id="noemail"><span data-t="noEmail"></span></label>
+  <p class="mute" id="nohint" data-t="noEmailHint" hidden></p>
   <label for="notes" data-t="notes"></label><textarea id="notes" name="notes" maxlength="300" rows="3"></textarea>
   <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <p class="mute" data-t="privacy"></p><br>
@@ -125,8 +131,8 @@ const CONFIG={
  // 0=Sunday ... 6=Saturday
  hours:{0:[],1:[["10:00","14:00"],["16:00","20:00"]],2:[["10:00","14:00"],["16:00","20:00"]],3:[["10:00","14:00"],["16:00","20:00"]],4:[["10:00","14:00"],["16:00","20:00"]],5:[["10:00","14:00"],["16:00","20:00"]],6:[["10:00","14:00"]]}
 };
-const T={es:{k1:"Cortes",k2:"Barba",k3:"Estilo",slogan:"Más que un corte, un estilo de vida",home:"Inicio",services:"Servicios",visit:"Visítanos",book:"Reservar cita",seePrices:"Ver precios",intro:"Cortes, degradados y barba con cita previa. Elige tu hora y te la confirmamos.",why:"La experiencia",w1:"Con cita",w1d:"Tu hora es tuya. Reserva online en un minuto.",w2:"A tu medida",w2d:"Hablamos antes de cortar para acertar con tu estilo.",w3:"Detalle",w3d:"Acabados a navaja y consejos para mantener el corte.",hours:"Horario",contact:"Contacto",closed:"Cerrado",service:"Servicio",date:"Día",time:"Hora",name:"Nombre",phone:"Teléfono",email:"Email (opcional, para la confirmación)",notes:"Notas (opcional)",privacy:"Usamos tus datos solo para gestionar tu cita.",send:"Solicitar cita",sent:"Solicitud recibida. Tu cita está pendiente hasta que el barbero la confirme.",added:"Cita añadida y confirmada.",pick:"Elige una hora.",noSlots:"No hay horas libres ese día.",loading:"Cargando…",panel:"Panel del barbero",password:"Contraseña",enter:"Entrar",refresh:"Actualizar",newAppt:"Nueva cita",logout:"Salir",newHint:"Las citas que añadas con la sesión abierta quedan confirmadas.",staff:"Acceso barbero",confirm:"Confirmar",cancel:"Cancelar",sure:"¿Cancelar esta cita?",pending:"Pendiente",confirmed:"Confirmada",empty:"No hay próximas citas.",demo:"Modo demostración: las citas solo se guardan en este navegador.",demoPw:"En la demo, la contraseña es: demo",e_taken:"Esa hora ya no está libre. Elige otra.",e_auth:"Contraseña incorrecta.",e_limit:"Ya tienes varias solicitudes pendientes. Llámanos.",e_invalid:"Revisa los datos.",e_net:"No se pudo conectar. Inténtalo de nuevo."},
-en:{k1:"Cuts",k2:"Beard",k3:"Style",slogan:"More than a cut, a lifestyle",home:"Home",services:"Services",visit:"Visit us",book:"Book now",seePrices:"See prices",intro:"Haircuts, fades and beard work by appointment. Pick your time and we'll confirm it.",why:"The experience",w1:"By appointment",w1d:"Your slot is yours. Book online in a minute.",w2:"Made for you",w2d:"We talk before we cut, so the style suits you.",w3:"Detail",w3d:"Razor finishes and tips to keep your cut sharp.",hours:"Opening hours",contact:"Contact",closed:"Closed",service:"Service",date:"Day",time:"Time",name:"Name",phone:"Phone",email:"Email (optional, for confirmation)",notes:"Notes (optional)",privacy:"We only use your details to manage your appointment.",send:"Request appointment",sent:"Request received. Your appointment is pending until the barber confirms it.",added:"Appointment added and confirmed.",pick:"Pick a time.",noSlots:"No free times that day.",loading:"Loading…",panel:"Barber panel",password:"Password",enter:"Sign in",refresh:"Refresh",newAppt:"New appointment",logout:"Sign out",newHint:"Appointments you add while signed in are confirmed straight away.",staff:"Barber login",confirm:"Confirm",cancel:"Cancel",sure:"Cancel this appointment?",pending:"Pending",confirmed:"Confirmed",empty:"No upcoming appointments.",demo:"Demo mode: appointments are only saved in this browser.",demoPw:"Demo password: demo",e_taken:"That time is no longer free. Pick another.",e_auth:"Wrong password.",e_limit:"You already have several pending requests. Please call us.",e_invalid:"Please check your details.",e_net:"Could not connect. Please try again."}};
+const T={es:{k1:"Cortes",k2:"Barba",k3:"Estilo",slogan:"Más que un corte, un estilo de vida",home:"Inicio",services:"Servicios",visit:"Visítanos",book:"Reservar cita",seePrices:"Ver precios",intro:"Cortes, degradados y barba con cita previa. Elige tu hora y te la confirmamos.",why:"La experiencia",w1:"Con cita",w1d:"Tu hora es tuya. Reserva online en un minuto.",w2:"A tu medida",w2d:"Hablamos antes de cortar para acertar con tu estilo.",w3:"Detalle",w3d:"Acabados a navaja y consejos para mantener el corte.",hours:"Horario",contact:"Contacto",closed:"Cerrado",service:"Servicio",date:"Día",time:"Hora",name:"Nombre",phone:"Teléfono",email:"Email",noEmail:"No tengo email",noEmailHint:"Te confirmaremos la cita por teléfono.",sentPhone:"Solicitud recibida. Te confirmaremos la cita por teléfono.",notes:"Notas (opcional)",privacy:"Usamos tus datos solo para gestionar tu cita.",send:"Solicitar cita",sent:"Solicitud recibida. Tu cita está pendiente hasta que el barbero la confirme.",added:"Cita añadida y confirmada.",pick:"Elige una hora.",noSlots:"No hay horas libres ese día.",loading:"Cargando…",panel:"Panel del barbero",password:"Contraseña",enter:"Entrar",refresh:"Actualizar",newAppt:"Nueva cita",logout:"Salir",newHint:"Las citas que añadas con la sesión abierta quedan confirmadas.",staff:"Acceso barbero",confirm:"Confirmar",cancel:"Cancelar",sure:"¿Cancelar esta cita?",pending:"Pendiente",confirmed:"Confirmada",empty:"No hay próximas citas.",demo:"Modo demostración: las citas solo se guardan en este navegador.",demoPw:"En la demo, la contraseña es: demo",e_taken:"Esa hora ya no está libre. Elige otra.",e_auth:"Contraseña incorrecta.",e_limit:"Ya tienes varias solicitudes pendientes. Llámanos.",e_invalid:"Revisa los datos.",e_net:"No se pudo conectar. Inténtalo de nuevo."},
+en:{k1:"Cuts",k2:"Beard",k3:"Style",slogan:"More than a cut, a lifestyle",home:"Home",services:"Services",visit:"Visit us",book:"Book now",seePrices:"See prices",intro:"Haircuts, fades and beard work by appointment. Pick your time and we'll confirm it.",why:"The experience",w1:"By appointment",w1d:"Your slot is yours. Book online in a minute.",w2:"Made for you",w2d:"We talk before we cut, so the style suits you.",w3:"Detail",w3d:"Razor finishes and tips to keep your cut sharp.",hours:"Opening hours",contact:"Contact",closed:"Closed",service:"Service",date:"Day",time:"Time",name:"Name",phone:"Phone",email:"Email",noEmail:"I don't have an email",noEmailHint:"We'll confirm your appointment by phone.",sentPhone:"Request received. We'll confirm your appointment by phone.",notes:"Notes (optional)",privacy:"We only use your details to manage your appointment.",send:"Request appointment",sent:"Request received. Your appointment is pending until the barber confirms it.",added:"Appointment added and confirmed.",pick:"Pick a time.",noSlots:"No free times that day.",loading:"Loading…",panel:"Barber panel",password:"Password",enter:"Sign in",refresh:"Refresh",newAppt:"New appointment",logout:"Sign out",newHint:"Appointments you add while signed in are confirmed straight away.",staff:"Barber login",confirm:"Confirm",cancel:"Cancel",sure:"Cancel this appointment?",pending:"Pending",confirmed:"Confirmed",empty:"No upcoming appointments.",demo:"Demo mode: appointments are only saved in this browser.",demoPw:"Demo password: demo",e_taken:"That time is no longer free. Pick another.",e_auth:"Wrong password.",e_limit:"You already have several pending requests. Please call us.",e_invalid:"Please check your details.",e_net:"Could not connect. Please try again."}};
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get("lang")||((navigator.language||"es").startsWith("en")?"en":"es"),pw="",slot="",view="home",req=0;
@@ -214,19 +220,21 @@ function route(){
  for(const v of["home","book","admin"])$("v-"+v).hidden=v!==view;
  render();
  if(view==="home"&&$(h))$(h).scrollIntoView();else scrollTo(0,0);
- if(view==="book"){$("bmsg").textContent="";slots()}
+ if(view==="book"){emailRule();$("bmsg").textContent="";slots()}
  if(view==="admin"&&pw)admin({action:"list"})}
 $("lang").onclick=()=>{lang=lang==="es"?"en":"es";store.set("lang",lang);render();$("bmsg").textContent="";$("amsg").textContent="";if(view==="book")slots();if(view==="admin"&&pw)admin({action:"list"})};
 $("date").min=iso(new Date());$("date").max=iso(new Date(Date.now()+60*864e5));
 $("date").onchange=$("service").onchange=slots;
+function emailRule(){const none=$("noemail").checked;$("email").disabled=none;$("email").required=!none&&!pw;if(none)$("email").value="";$("nohint").hidden=!none}
+$("noemail").onchange=emailRule;
 $("bf").onsubmit=async e=>{e.preventDefault();
  if(!slot){$("bmsg").textContent=t("pick");return}
  $("send").disabled=true;$("bmsg").textContent=t("loading");
- const f=Object.fromEntries(new FormData(e.target)),mine=!!pw;
+ const f=Object.fromEntries(new FormData(e.target)),mine=!!pw,none=$("noemail").checked;
  const r=await api({...f,action:"book",time:slot,lang,password:pw});
  $("send").disabled=false;
- $("bmsg").textContent=r.ok?t(mine?"added":"sent"):err(r);
- if(r.ok){e.target.reset()}
+ $("bmsg").textContent=r.ok?t(mine?"added":none?"sentPhone":"sent"):err(r);
+ if(r.ok){e.target.reset();emailRule()}
  if(r.ok||r.error==="taken"){if(r.ok){slot="";$("slots").replaceChildren()}else slots()}};
 $("login").onsubmit=e=>{e.preventDefault();pw=$("pw").value;$("pw").value="";admin({action:"list"})};
 $("refresh").onclick=()=>admin({action:"list"});
