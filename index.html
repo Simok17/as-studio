@@ -36,8 +36,8 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}
 .hero p{color:var(--mute);max-width:42ch;margin:24px 0 32px}
 .kicker{display:flex;gap:18px;flex-wrap:wrap;font-size:.75rem;letter-spacing:.35em;color:var(--accent);margin-bottom:20px;text-transform:uppercase}
 .front{width:100%;max-width:460px;height:auto;justify-self:center;display:block;box-shadow:0 30px 70px -20px #000,0 20px 80px -30px #d9b48a88}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start}
-.gallery img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid var(--line);box-shadow:0 24px 60px -24px #000}
+.gallery{max-width:760px;margin:0 auto}
+.gallery img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--line);box-shadow:0 24px 60px -24px #000}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 #prices{max-width:720px;margin:auto}
 .price{display:flex;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
@@ -83,8 +83,7 @@ footer{padding:40px 0;color:var(--mute);font-size:.8rem}
   <div class="row"><a class="btn" href="#book" data-t="book"></a><a class="btn ghost" href="#services" data-t="seePrices"></a></div></div>
   <img class="front" src="img/gran-apertura.jpg" width="1122" height="1402" data-alt="altPoster" alt=""></section>
  <section id="studio"><h2 data-t="studio"></h2><div class="gallery">
-  <img src="img/estudio.jpg" width="1000" height="1128" loading="lazy" data-alt="altInside" alt="" style="object-position:30% 55%">
-  <img src="img/fachada.jpg" width="512" height="942" loading="lazy" data-alt="altFront" alt="" style="object-position:50% 22%"></div></section>
+  <img src="img/estudio.jpg" width="1000" height="1128" loading="lazy" data-alt="altInside" alt="" style="object-position:50% 45%"></div></section>
  <section id="services"><h2 data-t="services"></h2><div id="prices"></div></section>
  <section><h2 data-t="why"></h2><div class="grid">
   <div class="card"><h3 data-t="w1"></h3><p data-t="w1d"></p></div>
