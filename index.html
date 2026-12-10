@@ -129,6 +129,7 @@ const CONFIG={
  API_URL:"https://script.google.com/macros/s/AKfycbz_SPF5H67zsjk_GYq-OMVCxFozF5hIEgg9ovQDaVBPypmORWrZfsUTJf9tpASOzoVs/exec", // paste your Google Apps Script web app URL here
  address:"Calle Antonio Garcia Cayuelas, 2, Elche / Elx, Alicante",
  phone:"+34 622 91 13 87",
+ openFrom:"2026-12-12",  // clients can book from this day
  whatsapp:"34622911387",   // digits only, e.g. 34600000000
  instagram:"asstudioelx",  // user name only
  // Sample services, prices and hours. When connected, the values in Code.gs are used.
@@ -233,9 +234,9 @@ function route(){
  if(view==="cancel")cancelView(h.slice(7))
  if(view==="admin"&&pw)admin({action:"list"})}
 $("lang").onclick=()=>{lang=lang==="es"?"en":"es";store.set("lang",lang);render();$("bmsg").textContent="";$("amsg").textContent="";if(view==="book")slots();if(view==="cancel"&&cdone)cmsg(cdone);if(view==="admin"&&pw)admin({action:"list"})};
-$("date").min=iso(new Date());$("date").max=iso(new Date(Date.now()+60*864e5));
+const todayIso=iso(new Date());$("date").min=todayIso;$("date").max=iso(new Date(Date.now()+60*864e5));
 $("date").onchange=$("service").onchange=slots;
-function emailRule(){$("manual").hidden=!pw;const none=$("noemail").checked;$("email").disabled=none;$("email").required=!none&&!pw;if(none)$("email").value="";$("nohint").hidden=!none}
+function emailRule(){$("manual").hidden=!pw;$("date").min=!pw&&CONFIG.openFrom>todayIso?CONFIG.openFrom:todayIso;const none=$("noemail").checked;$("email").disabled=none;$("email").required=!none&&!pw;if(none)$("email").value="";$("nohint").hidden=!none}
 $("noemail").onchange=emailRule;
 $("bf").onsubmit=async e=>{e.preventDefault();
  const mt=pw?$("mtime").value:"";
