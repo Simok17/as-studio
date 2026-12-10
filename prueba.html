@@ -124,8 +124,8 @@ const CONFIG={
  instagram:"",  // user name only
  // Sample services, prices and hours. When connected, the values in Code.gs are used.
  services:[
-  {id:"cut",es:"Corte de pelo",en:"Haircut",min:30,price:5},
-  {id:"kids",es:"Corte infantil",en:"Kids' cut",min:30,price:5}],
+  {id:"cut",es:"Corte de pelo",en:"Haircut",min:45,price:5},
+  {id:"kids",es:"Corte infantil",en:"Kids' cut",min:45,price:5}],
  // 0=Sunday ... 6=Saturday
  hours:{0:[],1:[["10:00","14:00"],["16:00","20:00"]],2:[["10:00","14:00"],["16:00","20:00"]],3:[["10:00","14:00"],["16:00","20:00"]],4:[["10:00","14:00"],["16:00","20:00"]],5:[["10:00","14:00"],["16:00","20:00"]],6:[["10:00","14:00"]]}
 };
@@ -238,7 +238,7 @@ $("login").onsubmit=e=>{e.preventDefault();pw=$("pw").value;$("pw").value="";adm
 $("refresh").onclick=()=>admin({action:"list"});
 $("logout").onclick=logout;
 addEventListener("hashchange",route);route();
-if(CONFIG.API_URL)api({action:"config"}).then(r=>{if(r.ok){CONFIG.services=[{id:"cut",es:"Corte de pelo",en:"Haircut",min:30,price:5},{id:"kids",es:"Corte infantil",en:"Kids' cut",min:30,price:5}];if(r.hours)CONFIG.hours=r.hours;render();if(view==="book")slots()}});
+if(CONFIG.API_URL)api({action:"config"}).then(r=>{if(r.ok){CONFIG.services=[{id:"cut",es:"Corte de pelo",en:"Haircut",min:45,price:5},{id:"kids",es:"Corte infantil",en:"Kids' cut",min:45,price:5}];if(r.hours)CONFIG.hours=r.hours;render();if(view==="book")slots()}});
 </script>
 </body>
 </html>
