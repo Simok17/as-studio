@@ -214,7 +214,12 @@ async function slots(){
  if(!r.slots.length){$("slots").textContent=t("noSlots");return}
  $("slots").replaceChildren(...r.slots.map(h=>{const b=el("button",h);b.type="button";b.setAttribute("aria-pressed","false");b.onclick=()=>{slot=h;[...$("slots").children].forEach(x=>x.setAttribute("aria-pressed",x===b))};return b}))}
 
+/* hide appointments that have already finished (start time + service length) */
+let lastItems=[];
+const ended=a=>{const s=svc(a.service),end=new Date(a.date+"T"+a.time);end.setMinutes(end.getMinutes()+((s&&s.min)||45));return end<=new Date()};
+setInterval(()=>{if(!$("dash").hidden&&lastItems.some(ended)&&$("list").children.length!==lastItems.filter(a=>!ended(a)).length)list(lastItems)},60e3);
 function list(items){
+ lastItems=items||[];items=lastItems.filter(a=>!ended(a));
  if(!items.length){$("list").replaceChildren(el("p",t("empty")));return}
  $("list").replaceChildren(...items.map(a=>{
   const c=el("div",null,"card appt"),i=el("div"),h=el("h3",`${a.date.split("-").reverse().join("/")} · ${a.time}`),s=svc(a.service);
