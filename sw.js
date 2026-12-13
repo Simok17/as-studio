@@ -1,8 +1,8 @@
 /* A/S Studio: keeps the page and photos available when the connection is poor.
    Network first, so a new version of the site always wins; the cache is only a fallback.
    Requests to other sites (the Google booking script, fonts) are never touched. */
-const CACHE = 'asstudio-v1';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'img/gran-apertura.jpg', 'img/estudio.jpg'];
+const CACHE = 'asstudio-v2';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'img/oferta-lunes.jpg', 'img/estudio.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
