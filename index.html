@@ -246,7 +246,7 @@ function render(){
  document.querySelectorAll("[data-alt]").forEach(e=>e.alt=t(e.dataset.alt));
  $("lang").textContent=lang==="es"?"English":"Español";
  $("demo").hidden=!!CONFIG.API_URL;$("demo").textContent=t("demo")+(view==="admin"?" "+t("demoPw"):"");
- $("prices").replaceChildren(...CONFIG.services.filter(avail).map(s=>{const r=el("div",null,"price"),n=el("div");n.append(el("h3",s[lang]),el("small",s.min+" min"));if(noteOf(s))n.append(el("small",noteOf(s),"offer"));r.append(n,el("span"),el("b",eur(s.price)));return r}));
+ $("prices").replaceChildren(...CONFIG.services.filter(s=>avail(s)&&!(s.unless&&s.unless.dates&&s.unless.dates.includes(mad().date))).map(s=>{const r=el("div",null,"price"),n=el("div");n.append(el("h3",s[lang]),el("small",s.min+" min"));if(noteOf(s))n.append(el("small",noteOf(s),"offer"));r.append(n,el("span"),el("b",eur(s.price)));return r}));
  fillServices();
  const days=lang==="es"?["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"]:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
  $("hours").replaceChildren(...[1,2,3,4,5,6,0].map(d=>el("p",days[d]+": "+((CONFIG.hours[d]||[]).map(r=>r.join("–")).join(", ")||t("closed")))));
